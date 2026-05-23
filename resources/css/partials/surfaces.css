@@ -1,0 +1,143 @@
+@utility glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    box-shadow: var(--glass-shadow);
+}
+
+@utility glass-metallic {
+    background: var(--glass-metallic);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    box-shadow: var(--glass-shadow);
+    overflow: hidden;
+    position: relative;
+}
+
+@utility glass-hover {
+    transition: background 200ms ease, border-color 200ms ease, transform 200ms ease;
+}
+
+@utility glass-hover-active {
+    background: color-mix(in oklab, var(--glass-bg) 100%, white 4%);
+}
+
+@utility tint-success {
+    background: var(--tint-success);
+    border-color: var(--tint-success-border);
+}
+
+@utility tint-warning {
+    background: var(--tint-warning);
+    border-color: var(--tint-warning-border);
+}
+
+@utility tint-error {
+    background: var(--tint-error);
+    border-color: var(--tint-error-border);
+}
+
+@utility tint-danger {
+    background: var(--tint-error);
+    border-color: var(--tint-error-border);
+}
+
+@utility tint-info {
+    background: var(--tint-info);
+    border-color: var(--tint-info-border);
+}
+
+@utility tint-neutral {
+    background: var(--tint-neutral);
+    border-color: var(--tint-neutral-border);
+}
+
+@layer components {
+    .metallic-glass {
+        background: var(--glass-metallic);
+        backdrop-filter: blur(22px) saturate(150%);
+        -webkit-backdrop-filter: blur(22px) saturate(150%);
+        border: 1px solid var(--glass-border);
+        box-shadow: var(--glass-shadow);
+        overflow: hidden;
+        position: relative;
+    }
+
+    .metallic-glass::before,
+    .glass-metallic::before {
+        background: linear-gradient(90deg, transparent 0%, var(--glass-highlight) 50%, transparent 100%);
+        content: "";
+        height: 1px;
+        left: 0;
+        opacity: 0.8;
+        position: absolute;
+        right: 0;
+        top: 0;
+    }
+
+    .glass-hover:hover {
+        background: color-mix(in oklab, var(--glass-bg) 100%, white 4%);
+        transform: translateY(-1px);
+    }
+
+    .label-xs {
+        color: var(--muted-foreground);
+        font-size: 0.6875rem;
+        font-weight: 500;
+        letter-spacing: 0;
+        text-transform: uppercase;
+    }
+
+    .status-badge {
+        align-items: center;
+        border: 1px solid currentColor;
+        border-radius: 999px;
+        display: inline-flex;
+        font-size: 11px;
+        font-weight: 500;
+        gap: 6px;
+        letter-spacing: 0;
+        line-height: 1;
+        padding: 5px 10px;
+    }
+
+    .tint-success {
+        color: var(--success);
+    }
+
+    .tint-warning {
+        color: var(--warning);
+    }
+
+    .tint-danger,
+    .tint-error {
+        color: var(--destructive);
+    }
+
+    .tint-info {
+        color: var(--info);
+    }
+
+    .tint-neutral {
+        color: var(--muted-foreground);
+    }
+
+    .icon-button {
+        align-items: center;
+        background: var(--glass-bg);
+        border: 1px solid var(--glass-border);
+        border-radius: var(--radius);
+        display: inline-flex;
+        justify-content: center;
+        padding: 8px;
+        transition: background 160ms ease, color 160ms ease;
+    }
+
+    .icon-button:hover {
+        background: color-mix(in oklab, var(--glass-bg) 100%, white 4%);
+    }
+}

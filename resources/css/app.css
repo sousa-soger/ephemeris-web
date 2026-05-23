@@ -1,0 +1,16 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@custom-variant dark (&:is(.dark *));
+
+@import './partials/tokens.css';
+@import './partials/theme-sync.css';
+@import './partials/base.css';
+@import './partials/surfaces.css';
+@import './partials/navigation.css';
+@import './partials/dashboard.css';
+@import './partials/attendance.css';
